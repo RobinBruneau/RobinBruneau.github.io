@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Inter:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: rgb(233, 233, 233); /* Precise grey background */
+            --bg: rgb(245, 245, 245);
             --card-bg: #222222; 
             --text-light: #ffffff;
             --text-dark: #222222;
@@ -265,6 +265,174 @@
             .pub-section-wrapper { grid-template-columns: 1fr; }
             .section-header { grid-column: span 1; }
         }
+
+        /* ===== index2 : touches plus vibrantes (surcharge l'existant) ===== */
+        :root {
+            --accent-muted: var(--accent);
+            --accent-soft: rgba(255, 136, 0, 0.12);
+        }
+
+        .huge-name span { color: var(--accent-muted); }
+
+        .hero { padding-top: 30px; }
+        /* Infos à gauche, photo ronde seule à droite */
+        .hero { flex-direction: row; gap: 40px; align-items: stretch; }
+        .hero-text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .hero-text .huge-name { margin-top: 10px; margin-bottom: 16px; }
+        .hero-text > .keywords { margin-bottom: 36px; }
+        .hero-text .hero-bottom { flex-direction: column; align-items: flex-start; gap: 20px; }
+        .hero-photo {
+            flex: 0 0 clamp(160px, 18vw, 260px);
+            width: clamp(160px, 18vw, 260px); /* une <img> garde sinon sa taille native */
+            height: auto;
+            align-self: flex-start;
+            margin-top: 5px; /* légèrement au-dessus du haut des lettres du nom */
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--text-dark);
+        }
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; }
+            .hero-photo { flex: none; width: 160px; }
+        }
+        .about-content p { max-width: 75ch; font-size: 16px; }
+        .about-content a {
+            color: inherit;
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: var(--accent-muted);
+            text-underline-offset: 3px;
+        }
+        .about-content a:hover { color: var(--accent-muted); }
+        .hero-right { text-align: left; }
+        .social-links a {
+            margin: 6px 12px 0 0;
+            display: inline-block; /* transform ne s'applique pas aux inline */
+            padding: 6px 14px;
+            border: 1px solid var(--text-dark);
+            border-radius: 40px;
+            transition: all 0.2s ease;
+        }
+        .social-links a:hover {
+            background: var(--accent-muted);
+            border-color: var(--accent-muted);
+            color: #fff;
+            font-weight: 400;
+            transform: translateY(-2px);
+        }
+
+        .role-title { color: var(--text-dark); }
+        .role-dept, .role-dept2 { opacity: 0.75; }
+        .keywords { opacity: 0.8; color: var(--accent-muted); font-weight: 600; }
+
+        .history-label, .section-header {
+            color: var(--text-dark);
+            opacity: 1;
+            font-weight: 600;
+        }
+        .history-label::before, .section-header::before {
+            content: "";
+            display: inline-block;
+            width: 8px; height: 8px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: var(--accent-muted);
+            vertical-align: middle;
+        }
+
+        .timeline-item {
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-soft);
+            transition: border-color 0.2s ease;
+        }
+        .timeline-item:hover { border-left-color: var(--accent-muted); }
+        .timeline-date { color: var(--accent-muted); opacity: 1; }
+
+
+        .pub-card {
+            border: 1px solid transparent;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        .pub-card:hover {
+            border-color: var(--accent-muted);
+            box-shadow: 0 14px 34px rgba(255, 136, 0, 0.25);
+        }
+        .pub-img-wrap img { opacity: 0.85; filter: none; }
+
+        .pub-meta {
+            align-self: flex-start;
+            background: var(--accent-soft);
+            padding: 3px 10px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .pub-link:hover {
+            background: var(--accent-muted);
+            border-color: var(--accent-muted);
+        }
+
+        /* ===== Sections : panneaux flottants au lieu du quadrillage ===== */
+        .namma-grid {
+            border-left: none;
+            row-gap: 28px;
+            padding: 28px;
+            counter-reset: sec;
+        }
+        .hero, .history-label, .history-content, .pub-section-wrapper { border: none; }
+
+        .history-label, .section-header {
+            counter-increment: sec;
+            font-family: var(--bold);
+            font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .history-label {
+            padding: 40px 20px 0 12px;
+            align-self: start;
+        }
+        .history-label::before, .section-header::before {
+            content: counter(sec, decimal-leading-zero);
+            display: block;
+            width: auto; height: auto;
+            margin: 0 0 10px;
+            background: none;
+            border-radius: 0;
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: var(--accent-muted);
+        }
+
+        .history-content {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+            padding: 48px;
+        }
+        .pub-section-wrapper { padding: 40px 0 0; }
+        .section-header { padding-left: 12px; }
+
+        @media (max-width: 1024px) {
+            .history-label { padding: 20px 12px 0; }
+            .history-content { padding: 32px 24px; }
+        }
+
+        /* ===== Titres terminés par un point orange, comme le nom ===== */
+        .history-label, .section-header { padding: 0; }
+        .history-label::after, .section-header::after { content: "."; color: var(--accent-muted); }
+        .history-label::before, .section-header::before { content: none; }
+
+        /* Marges gauche/droite identiques : rien ne déborde dans --edge */
+        .namma-grid { --edge: 68px; padding: 28px var(--edge); }
+        .hero { padding-left: 0; padding-right: 0; }
+        @media (max-width: 1024px) {
+            .namma-grid { --edge: 24px; }
+            .history-label { padding: 0; margin: 0; }
+        }
     </style>
 </head>
 <body>
@@ -272,22 +440,34 @@
     <main class="namma-grid">
         
         <section class="hero">
-            <div class="hero-top">
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/robin-bruneau-a03302155">Linkedin</a>
-                    <a href="https://scholar.google.com/citations?user=GwNLc_UAAAAJ&hl=en">Scholar</a>
-                </div>
-            </div>
-            <h1 class="huge-name">Robin<br>Bruneau</h1>
+            <div class="hero-text">
+            <h1 class="huge-name">Robin<br>Bruneau<span>.</span></h1>
+            <div class="keywords">3D RECONSTRUCTION / MULTI-VIEW STEREO / PHOTOMETRIC STEREO / INVERSE RENDERING / REFRACTION</div>
             <div class="hero-bottom">
                 <div>
                     <p class="role-title">Post-Doc at Universität Zürich (UZH)</p>
-                    <p class="role-dept">Department of Quantitative Biomedicine</p> 
-                    <p class="role-dept2">name.surname@uzh.ch</p> 
+                    <p class="role-dept">Department of Quantitative Biomedicine</p>
+                    <p class="role-dept2">name.surname@gmail.com</p>
                 </div>
-                <div class="keywords">3D RECONSTRUCTION / MULTI-VIEW STEREO / PHOTOMETRIC STEREO / INVERSE RENDERING / REFRACTION</div>
+                <div class="hero-right">
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/robin-bruneau-a03302155">Linkedin</a>
+                        <a href="https://scholar.google.com/citations?user=GwNLc_UAAAAJ&hl=en">Scholar</a>
+                        <!-- shortcut: CV désactivés tant que assets/cv/CV_FR.pdf et CV_EN.pdf n'existent pas ; décommenter une fois déposés
+                        <a href="./assets/cv/CV_FR.pdf" target="_blank">CV (FR)</a>
+                        <a href="./assets/cv/CV_EN.pdf" target="_blank">CV (EN)</a>
+                        -->
+                    </div>
+                </div>
             </div>
+            </div>
+            <img class="hero-photo" src="./assets/img/perso_centered.jpeg" alt="Robin Bruneau">
         </section>
+
+        <div class="history-label">About</div>
+        <div class="history-content about-content">
+            <p>I am a post-doctoral researcher at the <a href="https://www.uzh.ch/en.html" target="_blank">University of Zurich</a>, where my research focuses on 3D surface reconstruction from multi-view and photometric stereo. Before that, I did a dual degree PhD between <a href="https://di.ku.dk/english/" target="_blank">DIKU</a> (Copenhagen) and <a href="https://www.irit.fr/" target="_blank">IRIT</a> (Toulouse) on 3D reconstruction with refraction under the supervision of <a href="https://loutchoa.github.io" target="_blank">François Lauze</a> and <a href="https://www.irit.fr/~Jean-Denis.Durou/" target="_blank">Jean-Denis Durou</a>.</p>
+        </div>
 
         <div class="history-label">History</div>
         <div class="history-content">
@@ -358,8 +538,8 @@
                     <h3 class="pub-title">Integrating Multi-view Multi-light Surface Reconstruction into Cultural Heritage Workflows</h3>
                     <p class="pub-authors">Brument et al.</p>
                     <div class="pub-links-group">
-                        <a href="https://github.com/bbrument/mvml-heritage-meshroom" class="pub-link">Project page</a>
                         <a href="https://arxiv.org/abs/2609.15833" class="pub-link">Paper</a>
+                        <a href="https://github.com/alicevision/meshroom" class="pub-link">Project</a>
                     </div>
                 </div>
             </div>
